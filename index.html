@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeMitra AI | Safety Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/fixes.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-label="SafeMitra AI home"><span>🛡️</span> SafeMitra AI</a>
+    <nav aria-label="Main navigation">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#contacts">Contacts</a>
+      <a href="#tips">Safety tips</a>
+    </nav>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">🌙 Dark mode</button>
+    <div class="account-links" id="guestLinks">
+      <a class="button button-light" href="register.html">Register</a>
+      <a class="button button-outline" href="login.html">Login</a>
+    </div>
+    <div class="account-links signed-in-links" id="memberLinks" hidden>
+      <span class="profile-name" id="profileName">👤 My profile</span>
+      <button class="button button-outline" id="logoutButton" type="button">Logout</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="dashboard">
+      <div>
+        <p class="eyebrow">HER SAFETY, OUR SHIELD</p>
+        <h1>Feel safer, wherever life takes you.</h1>
+        <p class="lead">Your personal safety dashboard keeps your important tools close at hand.</p>
+        <button class="button button-danger button-large" id="heroSosButton">🚨 Send SOS</button>
+      </div>
+      <div class="hero-shield" aria-hidden="true">🛡️<span>Safe<br>with us</span></div>
+    </section>
+
+    <section class="dashboard-grid" aria-label="Safety tools">
+      <article class="card sos-card">
+        <div class="card-icon">🚨</div><h2>Emergency SOS</h2>
+        <p>Send a demo emergency alert and share your location with trusted contacts.</p>
+        <button class="button button-danger" id="sosButton">Send SOS</button>
+        <p class="status" id="sosStatus" aria-live="polite"></p>
+      </article>
+      <article class="card">
+        <div class="card-icon">📍</div><h2>Live location</h2>
+        <p>Check your current location directly from your device.</p>
+        <button class="button" id="locationButton">Get location</button>
+        <p class="status" id="locationStatus" aria-live="polite"></p>
+      </article>
+    </section>
+
+    <section class="content-section" id="contacts">
+      <div class="section-heading"><p class="eyebrow">YOUR CIRCLE OF SUPPORT</p><h2>Emergency contacts</h2><p>Add people you trust. Contacts are securely linked to your account.</p></div>
+      <div class="contacts-layout">
+        <form class="panel contact-form" id="contactForm">
+          <label for="contactName">Contact name</label><input id="contactName" name="name" type="text" placeholder="e.g., Priya Sharma" required>
+          <label for="contactNumber">Phone number</label><input id="contactNumber" name="number" type="tel" placeholder="e.g., +91 98765 43210" required>
+          <button class="button" type="submit">Add contact</button>
+        </form>
+        <div class="panel"><ul class="contact-list" id="contactList" aria-live="polite"></ul><p class="empty-message" id="emptyContacts">No emergency contacts yet.</p></div>
+      </div>
+    </section>
+
+    <section class="content-section tips-section" id="tips">
+      <div class="section-heading"><p class="eyebrow">STAY AWARE</p><h2>Safety tips</h2></div>
+      <div class="tips-grid">
+        <article><span>01</span><h3>Share your route</h3><p>Let a trusted person know your expected route and arrival time.</p></article>
+        <article><span>02</span><h3>Stay connected</h3><p>Keep your phone charged and important contacts easy to reach.</p></article>
+        <article><span>03</span><h3>Trust your instincts</h3><p>Move toward a well-lit public place if a situation feels unsafe.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="sosModal" role="dialog" aria-modal="true" aria-labelledby="sosTitle" hidden>
+    <div class="modal-box"><button class="close-button" id="closeSosModal" aria-label="Close">×</button><div class="card-icon">🚨</div><h2 id="sosTitle">Demo SOS activated</h2><p>No real alert was sent. In an actual emergency, call your local emergency number immediately.</p><button class="button" id="confirmSosModal">I understand</button></div>
+  </div>
+  <footer>© 2026 SafeMitra AI · Her Safety, Our Priority.</footer>
+  <script src="js/script.js"></script>
+</body>
+</html>

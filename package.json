@@ -1,0 +1,7 @@
+{
+  "name": "women-safety-project",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": { "start": "node server.js", "start:network": "HOST=0.0.0.0 node server.js" },
+  "engines": { "node": ">=22.5.0" }
+}
