@@ -1,0 +1,105 @@
+/* An explicit rule is needed because .modal uses display:grid. */
+.modal[hidden] {
+  display: none;
+}
+
+/* Keep the two dashboard cards identical and their actions level. */
+.dashboard-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dashboard-grid .card {
+  display: flex;
+  flex-direction: column;
+  min-height: 350px;
+}
+
+.dashboard-grid .card .button {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.account-links[hidden] {
+  display: none;
+}
+
+.profile-name {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 12px;
+  color: white;
+  font-weight: 700;
+}
+
+.theme-toggle {
+  border: 1px solid rgba(255, 255, 255, .65);
+  border-radius: 9px;
+  padding: 9px 12px;
+  background: transparent;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.auth-theme-toggle {
+  position: fixed;
+  top: 22px;
+  right: 28px;
+  border-color: var(--purple);
+  color: var(--purple);
+}
+
+body.dark-mode .auth-theme-toggle {
+  border-color: #f3a7df;
+  color: #f3a7df;
+}
+
+body.dark-mode {
+  --pink: #1c1520;
+  --ink: #f5eaf3;
+  background: #1c1520;
+  color: #f5eaf3;
+}
+
+body.dark-mode .hero {
+  background: linear-gradient(120deg, #241527, #3c203b);
+}
+
+body.dark-mode .card,
+body.dark-mode .panel,
+body.dark-mode .tips-grid article,
+body.dark-mode .auth-box,
+body.dark-mode .modal-box {
+  background: #2c2030;
+  color: #f5eaf3;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, .35);
+}
+
+body.dark-mode .tips-section {
+  background: #281a2b;
+}
+
+body.dark-mode .hero h1,
+body.dark-mode .auth-box h1,
+body.dark-mode .card h2,
+body.dark-mode .section-heading h2,
+body.dark-mode .tips-grid h3 {
+  color: #f3a7df;
+}
+
+body.dark-mode input {
+  background: #1b141e;
+  border-color: #755574;
+  color: #fff;
+}
+
+body.dark-mode .auth-page {
+  background: linear-gradient(135deg, #1c1520, #352137);
+}
+
+@media (max-width: 720px) {
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}
